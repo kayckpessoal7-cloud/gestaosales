@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:55:54.361462+00:00",
+  "generated_at": "2026-12-05T02:03:19.885551+00:00",
   "files": [
     {
       "path": "package-lock.json",
@@ -167,7 +167,7 @@
     },
     {
       "path": "src/components/ui/input.tsx",
-      "bytes": 808
+      "bytes": 1526
     },
     {
       "path": "src/components/ui/skeleton.tsx",
