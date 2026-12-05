@@ -77,7 +77,9 @@ export function RevendaDialog({ aberto, aoFechar, modo, revenda }: Props) {
   }, [aberto, revenda]);
 
   const mostrarCompra = modo !== "venda";
-  const mostrarVenda = modo !== "compra";
+  // A venda é sempre opcional aqui: mesmo numa "Nova compra" dá pra já
+  // lançar o valor de venda, caso você compre e revenda no mesmo dia.
+  const mostrarVenda = true;
 
   async function enviar(evento: React.FormEvent) {
     evento.preventDefault();
@@ -184,7 +186,7 @@ export function RevendaDialog({ aberto, aoFechar, modo, revenda }: Props) {
           <DialogDescription>
             {modo === "venda"
               ? "Lance por quanto você vendeu para ver o lucro."
-              : "Registre o aparelho que você comprou para revender."}
+              : "Registre o aparelho que comprou. Se já revendeu, informe também o valor da venda logo abaixo."}
           </DialogDescription>
         </DialogHeader>
 
