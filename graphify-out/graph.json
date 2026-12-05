@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:45:31.084224+00:00",
+  "generated_at": "2026-12-05T01:55:54.361462+00:00",
   "files": [
     {
       "path": "package-lock.json",
@@ -131,7 +131,7 @@
     },
     {
       "path": "src/components/RevendaDialog.tsx",
-      "bytes": 10959
+      "bytes": 11137
     },
     {
       "path": "src/components/Relogio.tsx",
