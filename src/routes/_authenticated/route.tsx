@@ -16,6 +16,7 @@ import {
   EyeOff,
   LayoutDashboard,
   ListOrdered,
+  Repeat,
   Settings,
   TrendingDown,
   TrendingUp,
@@ -43,6 +44,7 @@ const MENU = [
   { titulo: "Saídas", url: "/saidas", icone: TrendingDown },
   { titulo: "Histórico", url: "/historico", icone: ListOrdered },
   { titulo: "Relatórios", url: "/relatorios", icone: BarChart3 },
+  { titulo: "Revendas", url: "/revendas", icone: Repeat },
   { titulo: "Configurações", url: "/configuracoes", icone: Settings },
 ] as const;
 
@@ -109,7 +111,7 @@ function Layout() {
       </main>
 
       {/* Menu inferior (celular) */}
-      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-border bg-sidebar lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-7 border-t border-border bg-sidebar lg:hidden">
         {MENU.map((item) => (
           <Link
             key={item.url}
