@@ -30,7 +30,14 @@ import {
   useCategorias,
   useMovimentacoes,
 } from "@/lib/dados";
-import { formatarData, formatarMoeda, hojeISO, somarDias } from "@/lib/formato";
+import {
+  formatarData,
+  formatarMoeda,
+  horaCuiaba,
+  hojeISO,
+  instanteDaMovimentacao,
+  somarDias,
+} from "@/lib/formato";
 import { useOcultarValores } from "@/hooks/use-ocultar-valores";
 import { ValorOcultavel } from "@/components/ValorOcultavel";
 
@@ -91,6 +98,7 @@ function Historico() {
   function exportarCSV() {
     const cabecalho = [
       "Data",
+      "Hora",
       "Tipo",
       "Categoria",
       "Forma de pagamento",
@@ -100,6 +108,7 @@ function Historico() {
     ];
     const linhas = filtradas.map((m) => [
       formatarData(m.data),
+      horaCuiaba(instanteDaMovimentacao(m)),
       m.tipo === "entrada" ? "Entrada" : "Saída",
       m.categoria,
       m.forma_pagamento,
@@ -123,6 +132,7 @@ function Historico() {
       .map(
         (m) => `<tr>
           <td>${formatarData(m.data)}</td>
+          <td>${horaCuiaba(instanteDaMovimentacao(m))}</td>
           <td>${m.tipo === "entrada" ? "Entrada" : "Saída"}</td>
           <td>${m.categoria}</td>
           <td>${m.forma_pagamento}</td>
@@ -147,7 +157,7 @@ function Historico() {
       </style></head><body>
       <h1>D'Sales Barbearia — Histórico de movimentações</h1>
       <p>Período: ${formatarData(de)} a ${formatarData(ate)} · Entradas: ${formatarMoeda(totalEntradas)} · Saídas: ${formatarMoeda(totalSaidas)} · Saldo: ${formatarMoeda(totalEntradas - totalSaidas)}</p>
-      <table><thead><tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Pagamento</th><th>Barbeiro</th><th>Descrição</th><th style="text-align:right">Valor</th></tr></thead>
+      <table><thead><tr><th>Data</th><th>Hora</th><th>Tipo</th><th>Categoria</th><th>Pagamento</th><th>Barbeiro</th><th>Descrição</th><th style="text-align:right">Valor</th></tr></thead>
       <tbody>${linhas}</tbody></table>
       </body></html>`);
     janela.document.close();

@@ -18,7 +18,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { MovimentacaoDialog } from "@/components/MovimentacaoDialog";
 import { useBarbeiros, useExcluirMovimentacao, type Movimentacao } from "@/lib/dados";
-import { formatarData, formatarDataRelativa, formatarMoeda } from "@/lib/formato";
+import {
+  formatarData,
+  formatarDataRelativa,
+  formatarMoeda,
+  instanteDaMovimentacao,
+} from "@/lib/formato";
 import { cn } from "@/lib/utils";
 import { useOcultarValores } from "@/hooks/use-ocultar-valores";
 
@@ -98,7 +103,11 @@ export function ListaMovimentacoes({ itens, usarDataRelativa = true }: { itens: 
               <div className="flex items-center gap-1 text-xs text-muted-foreground transition-opacity duration-200">
                 {oculto ? <span>••••••</span> : (
                   <>
-                    <span className="shrink-0">{usarDataRelativa ? formatarDataRelativa(m.data, m.criado_em) : formatarData(m.data, m.criado_em)}</span>
+                    <span className="shrink-0">
+                      {usarDataRelativa
+                        ? formatarDataRelativa(m.data, instanteDaMovimentacao(m))
+                        : formatarData(m.data, instanteDaMovimentacao(m))}
+                    </span>
                     <span className="truncate">· {m.forma_pagamento}{nomeBarbeiro(m.barbeiro_id) ? ` · ${nomeBarbeiro(m.barbeiro_id)}` : ""}{m.despesa_tipo ? ` · ${m.despesa_tipo === "fixa" ? "Fixa" : "Variável"}` : ""}</span>
                   </>
                 )}

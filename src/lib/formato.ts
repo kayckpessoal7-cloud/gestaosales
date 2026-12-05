@@ -126,3 +126,56 @@ export function formatarDataRelativa(dataISO: string, criadoEm?: string): string
 
   return `${textoBase} às ${hora}`;
 }
+
+/** Hora (HH:mm) de um instante ISO no fuso de Cuiabá; vazio quando não há instante. */
+export function horaCuiaba(iso?: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Cuiaba",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(d);
+}
+
+/**
+ * Combina data (aaaa-mm-dd) e hora (HH:mm) de Cuiabá no instante ISO em UTC
+ * que deve ser guardado no banco.
+ */
+export function deCuiabaParaUTC(dataISO: string, hora: string): string {
+  const [h, m] = hora.split(":");
+  const hh = String(Number(h) || 0).padStart(2, "0");
+  const mm = String(Number(m) || 0).padStart(2, "0");
+  const alvo = `${dataISO}T${hh}:${mm}:00Z`;
+  let instante = new Date(alvo);
+  for (let i = 0; i < 3; i++) {
+    const partes = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Cuiaba",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(instante);
+    const p = (t: string) => partes.find((x) => x.type === t)?.value ?? "00";
+    const atual = `${p("year")}-${p("month")}-${p("day")}T${p("hour")}:${p("minute")}:00Z`;
+    const dif = (Date.parse(alvo) - Date.parse(atual)) / 60000;
+    if (!Number.isFinite(dif) || dif === 0) break;
+    instante = new Date(instante.getTime() + dif * 60000);
+  }
+  return instante.toISOString();
+}
+
+/**
+ * Instante exibível da movimentação: só quando o horário foi informado.
+ * Registros antigos (sem horário conhecido) exibem apenas a data.
+ */
+export function instanteDaMovimentacao(m: {
+  criado_em?: string | null;
+  hora_informada?: boolean;
+}): string | undefined {
+  return m.hora_informada && m.criado_em ? m.criado_em : undefined;
+}

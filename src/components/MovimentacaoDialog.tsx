@@ -35,7 +35,14 @@ import {
   type TipoDespesa,
   type TipoMovimentacao,
 } from "@/lib/dados";
-import { formatarMoeda, hojeISO, valorParaNumero, formatarData } from "@/lib/formato";
+import {
+  deCuiabaParaUTC,
+  formatarData,
+  formatarMoeda,
+  horaCuiaba,
+  hojeISO,
+  valorParaNumero,
+} from "@/lib/formato";
 
 interface Props {
   aberto: boolean;
@@ -54,6 +61,7 @@ export function MovimentacaoDialog({ aberto, aoFechar, tipo, movimentacao }: Pro
 
   const [valor, setValor] = useState("");
   const [data, setData] = useState(hojeISO());
+  const [hora, setHora] = useState("");
   const [categoria, setCategoria] = useState("");
   const [formaPagamento, setFormaPagamento] = useState<string>(FORMAS_PAGAMENTO[0]);
   const [descricao, setDescricao] = useState("");
@@ -78,6 +86,7 @@ export function MovimentacaoDialog({ aberto, aoFechar, tipo, movimentacao }: Pro
     if (movimentacao) {
       setValor(String(movimentacao.valor).replace(".", ","));
       setData(movimentacao.data);
+      setHora(horaCuiaba(movimentacao.criado_em) || horaCuiaba(new Date().toISOString()));
       setCategoria(movimentacao.categoria);
       setFormaPagamento(movimentacao.forma_pagamento);
       setDescricao(movimentacao.descricao ?? "");
@@ -88,6 +97,7 @@ export function MovimentacaoDialog({ aberto, aoFechar, tipo, movimentacao }: Pro
     } else {
       setValor("");
       setData(hojeISO());
+      setHora(horaCuiaba(new Date().toISOString()));
       setCategoria("");
       setFormaPagamento(FORMAS_PAGAMENTO[0]);
       setDescricao("");
@@ -130,7 +140,8 @@ export function MovimentacaoDialog({ aberto, aoFechar, tipo, movimentacao }: Pro
           recorrente: tipoAtual === "saida" ? recorrente : false,
           dia_vencimento:
             tipoAtual === "saida" && recorrente ? Number(diaVencimento) || null : null,
-          criado_em: movimentacao?.criado_em ?? new Date().toISOString(),
+          criado_em: deCuiabaParaUTC(data, hora || horaCuiaba(new Date().toISOString())),
+          hora_informada: true,
         },
       });
       toast.success(
@@ -220,20 +231,31 @@ export function MovimentacaoDialog({ aberto, aoFechar, tipo, movimentacao }: Pro
               />
             </div>
             <div className="space-y-2">
-              <Label>Forma de pagamento</Label>
-              <Select value={formaPagamento} onValueChange={setFormaPagamento}>
-                <SelectTrigger className="h-12 w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {FORMAS_PAGAMENTO.map((f) => (
-                    <SelectItem key={f} value={f}>
-                      {f}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Label htmlFor="hora">Hora</Label>
+              <Input
+                id="hora"
+                type="time"
+                value={hora}
+                onChange={(e) => setHora(e.target.value)}
+                className="h-12"
+              />
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Forma de pagamento</Label>
+            <Select value={formaPagamento} onValueChange={setFormaPagamento}>
+              <SelectTrigger className="h-12 w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {FORMAS_PAGAMENTO.map((f) => (
+                  <SelectItem key={f} value={f}>
+                    {f}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
 

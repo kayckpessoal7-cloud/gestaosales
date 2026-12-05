@@ -40,6 +40,7 @@ import {
   hojeISO,
   inicioDaSemana,
   inicioDoMes,
+  instanteDaMovimentacao,
   rotuloCurto,
   somarDias,
 } from "@/lib/formato";
@@ -518,7 +519,7 @@ function Painel() {
                   <div className={cn("flex items-center gap-1 text-xs text-muted-foreground transition-opacity duration-200", oculto && "select-none")}>
                     {oculto ? <span>•••• · ••••</span> : (
                       <>
-                        <span className="shrink-0">{formatarDataRelativa(m.data, m.criado_em)}</span>
+                        <span className="shrink-0">{formatarDataRelativa(m.data, instanteDaMovimentacao(m))}</span>
                         <span className="truncate">· {m.forma_pagamento}</span>
                       </>
                     )}
