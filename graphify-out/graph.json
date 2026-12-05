@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:09:53.727477+00:00",
+  "generated_at": "2026-12-05T01:15:33.052517+00:00",
   "files": [
     {
       "path": "package-lock.json",
@@ -55,7 +55,7 @@
     },
     {
       "path": "src/routeTree.gen.ts",
-      "bytes": 8533
+      "bytes": 9396
     },
     {
       "path": "src/server.ts",
@@ -72,6 +72,10 @@
     {
       "path": "src/styles.css",
       "bytes": 4281
+    },
+    {
+      "path": "supabase/sql/revendas.sql",
+      "bytes": 1179
     },
     {
       "path": "src/hooks/use-mobile.tsx",
@@ -114,12 +118,20 @@
       "bytes": 169
     },
     {
+      "path": "src/lib/revendas.ts",
+      "bytes": 4780
+    },
+    {
       "path": "src/lib/formato.ts",
       "bytes": 6365
     },
     {
       "path": "src/lib/dados.ts",
       "bytes": 8008
+    },
+    {
+      "path": "src/components/RevendaDialog.tsx",
+      "bytes": 10959
     },
     {
       "path": "src/components/Relogio.tsx",
@@ -334,6 +346,10 @@
       "bytes": 12438
     },
     {
+      "path": "src/routes/_authenticated/revendas.tsx",
+      "bytes": 12613
+    },
+    {
       "path": "src/routes/_authenticated/saidas.tsx",
       "bytes": 4580
     },
@@ -355,7 +371,7 @@
     },
     {
       "path": "src/routes/_authenticated/route.tsx",
-      "bytes": 4660
+      "bytes": 4729
     },
     {
       "path": "src/integrations/supabase/cron-auth.ts",
@@ -497,6 +513,10 @@
     },
     {
       "source": "src/routeTree.gen.ts",
+      "target": "./routes/_authenticated/revendas"
+    },
+    {
+      "source": "src/routeTree.gen.ts",
       "target": "./routes/_authenticated/saidas"
     },
     {
@@ -624,12 +644,60 @@
       "target": "tailwind-merge"
     },
     {
+      "source": "src/lib/revendas.ts",
+      "target": "@tanstack/react-query"
+    },
+    {
+      "source": "src/lib/revendas.ts",
+      "target": "@/integrations/supabase/client"
+    },
+    {
       "source": "src/lib/dados.ts",
       "target": "@tanstack/react-query"
     },
     {
       "source": "src/lib/dados.ts",
       "target": "@/integrations/supabase/client"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "react"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "sonner"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "@/components/ui/button"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "@/components/ui/dialog"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "@/components/ui/input"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "@/components/ui/label"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "@/components/ui/select"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "@/components/ui/textarea"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "@/lib/formato"
+    },
+    {
+      "source": "src/components/RevendaDialog.tsx",
+      "target": "@/lib/revendas"
     },
     {
       "source": "src/components/Relogio.tsx",
@@ -1478,6 +1546,54 @@
     {
       "source": "src/routes/_authenticated/historico.tsx",
       "target": "@/components/ValorOcultavel"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@tanstack/react-router"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "lucide-react"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "react"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "sonner"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/components/ui/alert-dialog"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/components/RevendaDialog"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/components/ui/button"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/components/ui/card"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/hooks/use-ocultar-valores"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/lib/formato"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/lib/revendas"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/lib/utils"
     },
     {
       "source": "src/routes/_authenticated/saidas.tsx",
