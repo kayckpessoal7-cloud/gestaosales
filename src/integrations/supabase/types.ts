@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -23,6 +23,7 @@ export type Database = {
           nome: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           comissao?: number
@@ -50,6 +51,7 @@ export type Database = {
           tipo: Database["public"]["Enums"]["tipo_movimentacao"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           id?: string
@@ -74,6 +76,7 @@ export type Database = {
           meta_mensal: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           meta_mensal?: number
@@ -96,12 +99,14 @@ export type Database = {
           despesa_tipo: Database["public"]["Enums"]["tipo_despesa"] | null
           dia_vencimento: number | null
           forma_pagamento: string
+          hora_informada: boolean
           id: string
           recorrente: boolean
           tipo: Database["public"]["Enums"]["tipo_movimentacao"]
           user_id: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           barbeiro_id?: string | null
           categoria: string
@@ -111,6 +116,7 @@ export type Database = {
           despesa_tipo?: Database["public"]["Enums"]["tipo_despesa"] | null
           dia_vencimento?: number | null
           forma_pagamento: string
+          hora_informada?: boolean
           id?: string
           recorrente?: boolean
           tipo: Database["public"]["Enums"]["tipo_movimentacao"]
@@ -126,6 +132,7 @@ export type Database = {
           despesa_tipo?: Database["public"]["Enums"]["tipo_despesa"] | null
           dia_vencimento?: number | null
           forma_pagamento?: string
+          hora_informada?: boolean
           id?: string
           recorrente?: boolean
           tipo?: Database["public"]["Enums"]["tipo_movimentacao"]
@@ -147,7 +154,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      semear_dados_iniciais: { Args: never; Returns: undefined }
+      semear_dados_iniciais: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       tipo_despesa: "fixa" | "variavel"
