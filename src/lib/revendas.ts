@@ -23,11 +23,10 @@ export type NovaRevenda = Omit<Revenda, "id" | "criado_em">;
 
 export const CATEGORIAS_REVENDA = [
   "iPhone",
-  "Celular Android",
+  "Android",
   "Notebook",
-  "PS5",
-  "PS4",
-  "Outros consoles",
+  "Computador",
+  "Consoles",
   "Outros",
 ] as const;
 
