@@ -238,7 +238,7 @@ export function RevendaDialog({ aberto, aoFechar, modo, revenda }: Props) {
                     placeholder="0,00"
                     value={valorCompra}
                     onChange={(e) => setValorCompra(e.target.value)}
-                    className="h-12 text-lg font-semibold"
+                    className="h-auto min-h-12 text-lg font-semibold"
                   />
                 </div>
                 <div className="space-y-2">
@@ -281,7 +281,7 @@ export function RevendaDialog({ aberto, aoFechar, modo, revenda }: Props) {
                     placeholder="0,00"
                     value={valorVenda}
                     onChange={(e) => setValorVenda(e.target.value)}
-                    className="h-12 text-lg font-semibold"
+                    className="h-auto min-h-12 text-lg font-semibold"
                   />
                 </div>
                 <div className="space-y-2">
