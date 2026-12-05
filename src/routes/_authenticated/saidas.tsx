@@ -57,7 +57,7 @@ function Saidas() {
         <h1 className="truncate text-xl font-bold sm:text-2xl">Saídas</h1>
         <Button
           onClick={() => setAberto(true)}
-          className="h-12 shrink-0 bg-saida text-background hover:bg-saida/90"
+          className="h-12 shrink-0 bg-saida bg-none text-background hover:bg-saida/90"
         >
           <Minus className="mr-1 h-5 w-5" /> Nova saída
         </Button>
@@ -93,12 +93,17 @@ function Saidas() {
           {ranking.map((c) => (
             <div key={c.nome} className="space-y-1">
               <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="min-w-0 truncate transition-opacity duration-200">{oculto ? "••••••" : c.nome}</span>
+                <span className="min-w-0 truncate transition-opacity duration-200">
+                  {oculto ? "••••••" : c.nome}
+                </span>
                 <span className="shrink-0 font-semibold text-saida transition-opacity duration-200">
                   {oculto ? "R$\u00A0••••••" : formatarMoeda(c.valor)}
                 </span>
               </div>
-              <Progress value={oculto ? 0 : (totalMes > 0 ? (c.valor / totalMes) * 100 : 0)} className="h-2 transition-all duration-200" />
+              <Progress
+                value={oculto ? 0 : totalMes > 0 ? (c.valor / totalMes) * 100 : 0}
+                className="h-2 transition-all duration-200"
+              />
             </div>
           ))}
         </CardContent>

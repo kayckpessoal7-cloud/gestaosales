@@ -54,7 +54,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Esta página não carregou.
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Ocorreu um problema da nossa parte. Você pode tentar atualizar a página ou voltar para a página inicial.
+          Ocorreu um problema da nossa parte. Você pode tentar atualizar a página ou voltar para a
+          página inicial.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -84,15 +85,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "D'Sales Barbearia | Controle financeiro" },
-      { name: "description", content: "Controle de entradas, saídas e faturamento da D'Sales Barbearia." },
+      {
+        name: "description",
+        content: "Controle de entradas, saídas e faturamento da D'Sales Barbearia.",
+      },
       { name: "author", content: "D'Sales Barbearia" },
       { property: "og:title", content: "D'Sales Barbearia | Controle financeiro" },
-      { property: "og:description", content: "Controle de entradas, saídas e faturamento da D'Sales Barbearia." },
+      {
+        property: "og:description",
+        content: "Controle de entradas, saídas e faturamento da D'Sales Barbearia.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#1a1814" },
+      { name: "theme-color", content: "#100f0c" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap",
+      },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
@@ -106,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>

@@ -126,6 +126,8 @@ export interface ResumoRevendas {
   lucro: number;
   vendidos: number;
   comprados: number;
+  /** Quanto custaram (compra + extras) os itens vendidos no período. */
+  custoVendidos: number;
 }
 
 /** Resumo do período (datas inclusivas). Sem datas = tudo. */
@@ -137,6 +139,7 @@ export function resumirRevendas(itens: Revenda[], de?: string, ate?: string): Re
   let lucro = 0;
   let vendidos = 0;
   let comprados = 0;
+  let custoVendidos = 0;
   for (const r of itens) {
     if (dentro(r.data_compra)) {
       saiu += custoTotal(r);
@@ -146,7 +149,103 @@ export function resumirRevendas(itens: Revenda[], de?: string, ate?: string): Re
       entrou += r.valor_venda as number;
       lucro += lucroDe(r) ?? 0;
       vendidos += 1;
+      custoVendidos += custoTotal(r);
     }
   }
-  return { entrou, saiu, lucro, vendidos, comprados };
+  return { entrou, saiu, lucro, vendidos, comprados, custoVendidos };
+}
+
+/** Dias corridos entre duas datas aaaa-mm-dd. */
+export function diasEntre(de: string, ate: string): number {
+  const a = new Date(`${de}T12:00:00Z`).getTime();
+  const b = new Date(`${ate}T12:00:00Z`).getTime();
+  return Math.round((b - a) / 86400000);
+}
+
+/** Margem de lucro sobre o custo, em % (null se ainda não vendeu). */
+export function margemDe(r: Revenda): number | null {
+  const lucro = lucroDe(r);
+  const custo = custoTotal(r);
+  if (lucro == null || custo <= 0) return null;
+  return (lucro / custo) * 100;
+}
+
+export interface LucroMes {
+  chave: string; // aaaa-mm
+  rotulo: string;
+  lucro: number;
+  vendas: number;
+}
+
+const MESES_CURTOS = [
+  "jan",
+  "fev",
+  "mar",
+  "abr",
+  "mai",
+  "jun",
+  "jul",
+  "ago",
+  "set",
+  "out",
+  "nov",
+  "dez",
+];
+
+/** Lucro mês a mês (itens vendidos), terminando no mês de `hoje`. */
+export function lucroPorMes(itens: Revenda[], hoje: string, meses = 6): LucroMes[] {
+  const ano = Number(hoje.slice(0, 4));
+  const mes = Number(hoje.slice(5, 7)) - 1;
+  const lista: LucroMes[] = [];
+  for (let i = meses - 1; i >= 0; i--) {
+    const total = ano * 12 + mes - i;
+    const a = Math.floor(total / 12);
+    const m = total % 12;
+    lista.push({
+      chave: `${a}-${String(m + 1).padStart(2, "0")}`,
+      rotulo: MESES_CURTOS[m] ?? "",
+      lucro: 0,
+      vendas: 0,
+    });
+  }
+  for (const r of itens) {
+    if (!foiVendido(r) || !r.data_venda) continue;
+    const alvo = lista.find((x) => x.chave === r.data_venda?.slice(0, 7));
+    if (alvo) {
+      alvo.lucro += lucroDe(r) ?? 0;
+      alvo.vendas += 1;
+    }
+  }
+  return lista;
+}
+
+export interface LucroCategoria {
+  categoria: string;
+  lucro: number;
+  vendas: number;
+  custo: number;
+  margem: number | null;
+}
+
+/** Lucro por categoria no período (datas inclusivas; sem datas = tudo). */
+export function lucroPorCategoria(itens: Revenda[], de?: string, ate?: string): LucroCategoria[] {
+  const mapa = new Map<string, LucroCategoria>();
+  for (const r of itens) {
+    if (!foiVendido(r) || !r.data_venda) continue;
+    if ((de && r.data_venda < de) || (ate && r.data_venda > ate)) continue;
+    const atual = mapa.get(r.categoria) ?? {
+      categoria: r.categoria,
+      lucro: 0,
+      vendas: 0,
+      custo: 0,
+      margem: null,
+    };
+    atual.lucro += lucroDe(r) ?? 0;
+    atual.vendas += 1;
+    atual.custo += custoTotal(r);
+    mapa.set(r.categoria, atual);
+  }
+  return [...mapa.values()]
+    .map((c) => ({ ...c, margem: c.custo > 0 ? (c.lucro / c.custo) * 100 : null }))
+    .sort((a, b) => b.lucro - a.lucro);
 }
