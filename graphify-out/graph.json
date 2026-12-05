@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:15:33.052517+00:00",
+  "generated_at": "2026-12-05T01:35:56.836068+00:00",
   "files": [
     {
       "path": "package-lock.json",
@@ -71,7 +71,7 @@
     },
     {
       "path": "src/styles.css",
-      "bytes": 4281
+      "bytes": 7002
     },
     {
       "path": "supabase/sql/revendas.sql",
@@ -91,11 +91,11 @@
     },
     {
       "path": "src/routes/auth.tsx",
-      "bytes": 4505
+      "bytes": 6450
     },
     {
       "path": "src/routes/__root.tsx",
-      "bytes": 4540
+      "bytes": 4939
     },
     {
       "path": "src/routes/index.tsx",
@@ -119,7 +119,7 @@
     },
     {
       "path": "src/lib/revendas.ts",
-      "bytes": 4780
+      "bytes": 7512
     },
     {
       "path": "src/lib/formato.ts",
@@ -167,7 +167,7 @@
     },
     {
       "path": "src/components/ui/input.tsx",
-      "bytes": 776
+      "bytes": 808
     },
     {
       "path": "src/components/ui/skeleton.tsx",
@@ -271,7 +271,7 @@
     },
     {
       "path": "src/components/ui/card.tsx",
-      "bytes": 1817
+      "bytes": 1818
     },
     {
       "path": "src/components/ui/sonner.tsx",
@@ -319,7 +319,7 @@
     },
     {
       "path": "src/components/ui/button.tsx",
-      "bytes": 1894
+      "bytes": 1911
     },
     {
       "path": "src/components/ui/drawer.tsx",
@@ -347,11 +347,11 @@
     },
     {
       "path": "src/routes/_authenticated/revendas.tsx",
-      "bytes": 12613
+      "bytes": 24653
     },
     {
       "path": "src/routes/_authenticated/saidas.tsx",
-      "bytes": 4580
+      "bytes": 4668
     },
     {
       "path": "src/routes/_authenticated/configuracoes.tsx",
@@ -359,11 +359,11 @@
     },
     {
       "path": "src/routes/_authenticated/entradas.tsx",
-      "bytes": 3089
+      "bytes": 3097
     },
     {
       "path": "src/routes/_authenticated/painel.tsx",
-      "bytes": 22273
+      "bytes": 24792
     },
     {
       "path": "src/routes/_authenticated/relatorios.tsx",
@@ -371,7 +371,7 @@
     },
     {
       "path": "src/routes/_authenticated/route.tsx",
-      "bytes": 4729
+      "bytes": 5344
     },
     {
       "path": "src/integrations/supabase/cron-auth.ts",
@@ -574,6 +574,10 @@
     {
       "source": "src/routes/auth.tsx",
       "target": "@tanstack/react-router"
+    },
+    {
+      "source": "src/routes/auth.tsx",
+      "target": "lucide-react"
     },
     {
       "source": "src/routes/auth.tsx",
@@ -1561,6 +1565,10 @@
     },
     {
       "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "recharts"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
       "target": "sonner"
     },
     {
@@ -1578,6 +1586,10 @@
     {
       "source": "src/routes/_authenticated/revendas.tsx",
       "target": "@/components/ui/card"
+    },
+    {
+      "source": "src/routes/_authenticated/revendas.tsx",
+      "target": "@/components/ui/input"
     },
     {
       "source": "src/routes/_authenticated/revendas.tsx",
