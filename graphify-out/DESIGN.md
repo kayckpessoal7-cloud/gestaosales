@@ -1,6 +1,6 @@
 # Design system
 
-Generated: 2026-12-05T02:30:48.399936+00:00
+Generated: 2026-12-05T04:02:24.614467+00:00
 
 ## Tokens
 - --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif (src/styles.css)
