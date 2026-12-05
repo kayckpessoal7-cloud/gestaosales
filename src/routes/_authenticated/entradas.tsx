@@ -50,7 +50,7 @@ function Entradas() {
         <h1 className="truncate text-xl font-bold sm:text-2xl">Entradas</h1>
         <Button
           onClick={() => setAberto(true)}
-          className="h-12 shrink-0 bg-entrada text-background hover:bg-entrada/90"
+          className="h-12 shrink-0 bg-entrada bg-none text-background hover:bg-entrada/90"
         >
           <Plus className="mr-1 h-5 w-5" /> Nova entrada
         </Button>
