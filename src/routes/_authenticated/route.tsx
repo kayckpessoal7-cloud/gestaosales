@@ -32,14 +32,16 @@ export const Route = createFileRoute("/_authenticated")({
   component: Layout,
 });
 
+// "curto" é o rótulo usado no menu inferior do celular, onde o espaço é
+// apertado; no menu lateral do computador aparece sempre o nome completo.
 const MENU = [
-  { titulo: "Painel", url: "/painel", icone: LayoutDashboard },
-  { titulo: "Entradas", url: "/entradas", icone: TrendingUp },
-  { titulo: "Saídas", url: "/saidas", icone: TrendingDown },
-  { titulo: "Histórico", url: "/historico", icone: ListOrdered },
-  { titulo: "Relatórios", url: "/relatorios", icone: BarChart3 },
-  { titulo: "Revendas", url: "/revendas", icone: Repeat },
-  { titulo: "Configurações", url: "/configuracoes", icone: Settings },
+  { titulo: "Painel", curto: undefined, url: "/painel", icone: LayoutDashboard },
+  { titulo: "Entradas", curto: undefined, url: "/entradas", icone: TrendingUp },
+  { titulo: "Saídas", curto: undefined, url: "/saidas", icone: TrendingDown },
+  { titulo: "Histórico", curto: undefined, url: "/historico", icone: ListOrdered },
+  { titulo: "Relatórios", curto: undefined, url: "/relatorios", icone: BarChart3 },
+  { titulo: "Revendas", curto: undefined, url: "/revendas", icone: Repeat },
+  { titulo: "Configurações", curto: "Ajustes", url: "/configuracoes", icone: Settings },
 ] as const;
 
 function Layout() {
@@ -120,15 +122,15 @@ function Layout() {
             key={item.url}
             to={item.url}
             className={cn(
-              "relative flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium transition-colors",
+              "relative flex min-w-0 flex-col items-center gap-0.5 px-0.5 py-2.5 text-[9px] leading-tight font-medium transition-colors",
               caminho === item.url ? "text-primary" : "text-muted-foreground",
             )}
           >
             {caminho === item.url && (
-              <span className="absolute top-0 h-0.5 w-8 rounded-full bg-primary shadow-[0_0_10px_var(--dourado)]" />
+              <span className="absolute top-0 h-0.5 w-6 rounded-full bg-primary shadow-[0_0_10px_var(--dourado)]" />
             )}
-            <item.icone className="h-5 w-5" />
-            <span className="truncate px-0.5">{item.titulo}</span>
+            <item.icone className="h-5 w-5 shrink-0" />
+            <span className="w-full truncate text-center">{item.curto ?? item.titulo}</span>
           </Link>
         ))}
       </nav>
