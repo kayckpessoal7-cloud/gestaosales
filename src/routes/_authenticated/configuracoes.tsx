@@ -3,7 +3,7 @@
  */
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Plus, Trash2 } from "lucide-react";
+import { Check, LogOut, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -28,6 +28,7 @@ import {
   useSalvarBarbeiro,
   useSalvarCategoria,
   useSalvarMeta,
+  type Categoria,
   type TipoMovimentacao,
 } from "@/lib/dados";
 import { formatarMoeda, valorParaNumero } from "@/lib/formato";
@@ -74,6 +75,11 @@ function Configuracoes() {
   const [comissao, setComissao] = useState("40");
   const [meta, setMeta] = useState("");
 
+  // Edição de uma categoria já existente (nome e/ou preço).
+  const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [nomeEdicao, setNomeEdicao] = useState("");
+  const [precoEdicao, setPrecoEdicao] = useState("");
+
   useEffect(() => {
     if (config?.meta_mensal != null) setMeta(String(config.meta_mensal).replace(".", ","));
   }, [config?.meta_mensal]);
@@ -85,9 +91,7 @@ function Configuracoes() {
       return;
     }
     const preco =
-      tipoCategoria === "entrada" && precoCategoria.trim()
-        ? valorParaNumero(precoCategoria)
-        : null;
+      tipoCategoria === "entrada" && precoCategoria.trim() ? valorParaNumero(precoCategoria) : null;
     if (tipoCategoria === "entrada" && (preco == null || preco <= 0)) {
       toast.error("Informe o preço do serviço.");
       return;
@@ -99,6 +103,38 @@ function Configuracoes() {
       toast.success("Categoria criada.");
     } catch {
       toast.error("Não foi possível criar a categoria.");
+    }
+  }
+
+  function iniciarEdicao(c: Categoria) {
+    setEditandoId(c.id);
+    setNomeEdicao(c.nome);
+    setPrecoEdicao(c.preco != null ? String(c.preco).replace(".", ",") : "");
+  }
+
+  function cancelarEdicao() {
+    setEditandoId(null);
+    setNomeEdicao("");
+    setPrecoEdicao("");
+  }
+
+  async function salvarEdicao(c: Categoria) {
+    const nome = nomeEdicao.trim();
+    if (!nome) {
+      toast.error("Digite o nome da categoria.");
+      return;
+    }
+    const preco = c.tipo === "entrada" && precoEdicao.trim() ? valorParaNumero(precoEdicao) : null;
+    if (c.tipo === "entrada" && (preco == null || preco <= 0)) {
+      toast.error("Informe o preço do serviço.");
+      return;
+    }
+    try {
+      await salvarCategoria.mutateAsync({ id: c.id, nome, tipo: c.tipo, preco });
+      cancelarEdicao();
+      toast.success("Categoria atualizada.");
+    } catch {
+      toast.error("Não foi possível salvar a alteração.");
     }
   }
 
@@ -168,7 +204,8 @@ function Configuracoes() {
           </Button>
           {config?.meta_mensal ? (
             <p className="w-full text-xs text-muted-foreground">
-              Meta atual: <ValorOcultavel oculto={oculto}>{formatarMoeda(config.meta_mensal)}</ValorOcultavel>
+              Meta atual:{" "}
+              <ValorOcultavel oculto={oculto}>{formatarMoeda(config.meta_mensal)}</ValorOcultavel>
             </p>
           ) : null}
         </CardContent>
@@ -231,34 +268,85 @@ function Configuracoes() {
               <div className="flex flex-wrap gap-2">
                 {categorias
                   .filter((c) => c.tipo === tipo)
-                  .map((c) => (
-                    <span
-                      key={c.id}
-                      className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1.5 text-sm"
-                    >
-                      {c.nome}
-                      {c.preco != null && (
-                        <strong className="text-entrada">
-                          <ValorOcultavel oculto={oculto}>{formatarMoeda(c.preco)}</ValorOcultavel>
-                        </strong>
-                      )}
-                      <button
-                        type="button"
-                        aria-label={`Excluir ${c.nome}`}
-                        onClick={async () => {
-                          try {
-                            await excluirCategoria.mutateAsync(c.id);
-                            toast.success("Categoria excluída.");
-                          } catch {
-                            toast.error("Não foi possível excluir.");
-                          }
-                        }}
-                        className="text-muted-foreground hover:text-saida"
+                  .map((c) =>
+                    editandoId === c.id ? (
+                      <div
+                        key={c.id}
+                        className="flex flex-wrap items-end gap-2 rounded-xl border border-primary/40 bg-secondary/60 p-2"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </span>
-                  ))}
+                        <Input
+                          value={nomeEdicao}
+                          onChange={(e) => setNomeEdicao(e.target.value)}
+                          placeholder="Nome"
+                          className="h-10 w-32"
+                        />
+                        {c.tipo === "entrada" && (
+                          <Input
+                            inputMode="decimal"
+                            type={oculto ? "password" : "text"}
+                            value={precoEdicao}
+                            onChange={(e) => setPrecoEdicao(e.target.value)}
+                            placeholder="Preço"
+                            className="h-10 w-24"
+                          />
+                        )}
+                        <Button
+                          size="icon"
+                          className="h-10 w-10"
+                          aria-label="Salvar"
+                          onClick={() => salvarEdicao(c)}
+                        >
+                          <Check className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="h-10 w-10"
+                          aria-label="Cancelar"
+                          onClick={cancelarEdicao}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <span
+                        key={c.id}
+                        className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1.5 text-sm"
+                      >
+                        {c.nome}
+                        {c.preco != null && (
+                          <strong className="text-entrada">
+                            <ValorOcultavel oculto={oculto}>
+                              {formatarMoeda(c.preco)}
+                            </ValorOcultavel>
+                          </strong>
+                        )}
+                        <button
+                          type="button"
+                          aria-label={`Editar ${c.nome}`}
+                          onClick={() => iniciarEdicao(c)}
+                          className="text-muted-foreground hover:text-primary"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Excluir ${c.nome}`}
+                          onClick={async () => {
+                            try {
+                              await excluirCategoria.mutateAsync(c.id);
+                              toast.success("Categoria excluída.");
+                            } catch {
+                              toast.error("Não foi possível excluir.");
+                            }
+                          }}
+                          className="text-muted-foreground hover:text-saida"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </span>
+                    ),
+                  )}
               </div>
             </div>
           ))}
@@ -302,7 +390,11 @@ function Configuracoes() {
                 className="flex items-center justify-between gap-3 rounded-lg bg-secondary/50 px-3 py-2"
               >
                 <span className="min-w-0 truncate text-sm">
-                  {b.nome} — <ValorOcultavel oculto={oculto} mascara="••">{b.comissao}</ValorOcultavel>%
+                  {b.nome} —{" "}
+                  <ValorOcultavel oculto={oculto} mascara="••">
+                    {b.comissao}
+                  </ValorOcultavel>
+                  %
                 </span>
                 <Button
                   size="icon"
