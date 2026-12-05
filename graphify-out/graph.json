@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T02:25:31.721364+00:00",
+  "generated_at": "2026-12-05T02:30:48.399936+00:00",
   "files": [
     {
       "path": "eslint.config.js",
@@ -51,7 +51,7 @@
     },
     {
       "path": "src/styles.css",
-      "bytes": 7002
+      "bytes": 7313
     },
     {
       "path": "src/server.ts",
@@ -127,7 +127,7 @@
     },
     {
       "path": "src/routes/__root.tsx",
-      "bytes": 4939
+      "bytes": 5027
     },
     {
       "path": "src/routes/index.tsx",
@@ -391,7 +391,7 @@
     },
     {
       "path": "src/routes/_authenticated/revendas.tsx",
-      "bytes": 24653
+      "bytes": 24665
     },
     {
       "path": "src/routes/_authenticated/painel.tsx",
