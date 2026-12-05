@@ -115,11 +115,19 @@
 
   html {
     background-color: var(--color-background);
+    /* Trava o "elástico" de rolar além do topo/fim e o arrastão pros
+       lados — some com a sensação de "sambar" e deixa mais de app. */
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    touch-action: pan-y;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: var(--color-background);
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    min-height: 100dvh;
     background-image:
       radial-gradient(
         900px 480px at 50% -12%,
