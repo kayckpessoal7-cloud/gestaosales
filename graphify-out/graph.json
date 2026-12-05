@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:39:07.356437+00:00",
+  "generated_at": "2026-12-05T01:45:31.084224+00:00",
   "files": [
     {
       "path": "package-lock.json",
@@ -371,7 +371,7 @@
     },
     {
       "path": "src/routes/_authenticated/route.tsx",
-      "bytes": 5344
+      "bytes": 5687
     },
     {
       "path": "src/integrations/supabase/cron-auth.ts",
