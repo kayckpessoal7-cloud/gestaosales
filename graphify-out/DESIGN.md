@@ -1,6 +1,6 @@
 # Design system
 
-Generated: 2026-10-03T23:35:41.793735+00:00
+Generated: 2026-12-05T01:02:42.894427+00:00
 
 ## Tokens
 - --radius-sm: calc(var(--radius) - 4px) (src/styles.css)
@@ -138,6 +138,7 @@ Generated: 2026-10-03T23:35:41.793735+00:00
 - src/components/MetaFaturamento.tsx
 - src/components/MovimentacaoDialog.tsx
 - src/components/Relogio.tsx
+- src/components/RevendaDialog.tsx
 - src/components/ValorOcultavel.tsx
 - src/components/ui/accordion.tsx
 - src/components/ui/alert-dialog.tsx
